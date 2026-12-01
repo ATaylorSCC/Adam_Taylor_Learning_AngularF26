@@ -4,12 +4,13 @@ import { PokemonListItem } from '../pokemon-list-item/pokemon-list-item';
 import { PokemonService } from '../services/pokemon-service';
 import {RouterLink} from '@angular/router';
 import { DecimalPipe } from '@angular/common';
+import { Highlight } from '../directive/highlight';
 
 @Component({
   selector: 'app-pokemon-list',
   templateUrl: './pokemon-list.html',
   styleUrl: './pokemon-list.scss',
-  imports: [PokemonListItem, RouterLink, DecimalPipe],
+  imports: [PokemonListItem, RouterLink, DecimalPipe, Highlight],
 })
 export class PokemonList implements OnInit {
   private pokemonService = inject(PokemonService);
