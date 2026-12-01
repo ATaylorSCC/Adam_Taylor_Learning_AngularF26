@@ -6,6 +6,8 @@ import { TitleCasePipe, DecimalPipe, UpperCasePipe } from '@angular/common';
 import { GenderLabelPipe } from '../pipes/gender-label-pipe';
 import { PokemonNamePipe } from '../pipes/pokemon-name-pipe';
 import { Highlight } from '../directive/highlight';
+import { Confirm } from '../directive/confirm';
+
 
 
 @Component({
@@ -20,6 +22,7 @@ import { Highlight } from '../directive/highlight';
     GenderLabelPipe,
     PokemonNamePipe,
     Highlight,
+    Confirm,
   ],
 })
 export class PokemonListItem {
