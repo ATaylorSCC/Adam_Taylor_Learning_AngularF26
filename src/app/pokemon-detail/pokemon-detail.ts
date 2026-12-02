@@ -1,5 +1,6 @@
 import { Component, input, inject, computed, OnInit, OnDestroy } from '@angular/core';
 import {PokemonService} from '../services/pokemon-service';
+import { Saved } from '../services/saved';
 
 @Component({
   selector: 'app-pokemon-detail',
@@ -10,6 +11,7 @@ import {PokemonService} from '../services/pokemon-service';
 export class PokemonDetail implements OnInit, OnDestroy {
   id = input<string>();
   private startTime = Date.now();
+  savedService = inject(Saved);
 
   private pokemonService = inject(PokemonService);
 

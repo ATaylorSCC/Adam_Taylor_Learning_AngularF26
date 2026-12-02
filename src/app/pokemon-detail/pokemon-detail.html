@@ -4,6 +4,14 @@
   <p>Type: {{p.type}}</p>
   <p>Gender: {{p.gender || 'Unknown'}}</p>
   <p>Generation: {{p.generation}}</p>
+  <button type="button" (click)="savedService.toggle(pokemon()!.id)">
+    @if (savedService.isSaved(pokemon()!.id)) {
+      Unsave
+    } @else {
+      Save
+    }
+  </button>
 } @else {
   <p>Pokemon not found</p>
 }
+

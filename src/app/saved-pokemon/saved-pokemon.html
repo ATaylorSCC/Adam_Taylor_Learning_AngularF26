@@ -1,0 +1,13 @@
+<h2>Saved Pokemon</h2>
+
+@for (pokemon of savedPokemon(); track pokemon.id) {
+  <div>
+    <h3>{{ pokemon.name }}</h3>
+    <p>Type: {{ pokemon.type }}</p>
+    <a [routerLink]="['/pokemon', pokemon.id]">
+      View Details
+    </a>
+  </div>
+} @empty {
+  <p>No saved Pokemon yet.</p>
+}

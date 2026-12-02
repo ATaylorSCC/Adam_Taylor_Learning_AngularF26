@@ -1,4 +1,4 @@
-# AdamTaylorLearningAngularF26
+**# AdamTaylorLearningAngularF26
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
 
@@ -121,3 +121,9 @@ LifeCycle
 with this.id() it returns undefined because there was no input value yet. in NgOnInit() the pokemon id input value is assigned on initialization
 
 ngOnDestroy() runs when i leave the details page. This is because it no longer can find the component. 
+
+## local Storage
+
+The application is using local storage to remember saved pokemon IDs and the users preferences for hiding and showing the type count
+After refreshing all of the user saved preferences remain.
+This is something that should never be used for personal information like passwords

@@ -28,8 +28,9 @@
 }
 
 <nav>
-  <a routerLink="/pokemon">Pokemon List</a>
-  <a routerLink="/pokemon/add">Add Pokemon</a>
+  <button routerLink="/pokemon">Pokemon List</button>
+  <button routerLink="/pokemon/add">Add Pokemon</button>
+  <button routerLink="/pokemon/saved">Saved Pokemon</button>
 
   <button (click)="editGuard.toggle()">
     {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}

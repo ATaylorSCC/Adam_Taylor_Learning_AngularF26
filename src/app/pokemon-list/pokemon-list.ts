@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, computed } from '@angular/core';
+import { Component, inject, OnInit, computed, signal, effect } from '@angular/core';
 import { Pokemon } from '../shared/models/pokemon';
 import { PokemonListItem } from '../pokemon-list-item/pokemon-list-item';
 import { PokemonService } from '../services/pokemon-service';
@@ -17,6 +17,19 @@ export class PokemonList implements OnInit {
   loading = this.pokemonService.loading;
   error = this.pokemonService.error;
 
+  //for saving
+  private storageKey = 'pokemon-explorer.showTypes';
+  showTypes = signal<boolean>(this.loadPreference());
+
+  constructor() {
+    effect(() => {
+      try {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.showTypes()));
+      } catch {
+        // Storage is full or blocked.
+      }
+    });
+  }
   ngOnInit(): void {
     this.pokemonService.getPokemonFromApi().subscribe((data) => {
       console.log(data);
@@ -49,5 +62,15 @@ export class PokemonList implements OnInit {
 
   addRandomPokemon(): void {
     this.pokemonService.addRandomPokemon();
+  }
+  private loadPreference(): boolean {
+    try {
+      return JSON.parse(localStorage.getItem(this.storageKey) ?? 'true');
+    } catch {
+      return true;
+    }
+  }
+  toggleTypes(): void {
+    this.showTypes.update((value) => !value);
   }
 }

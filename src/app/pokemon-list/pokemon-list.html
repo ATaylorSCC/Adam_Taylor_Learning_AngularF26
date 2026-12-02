@@ -12,9 +12,17 @@
   <h2>Pokemon</h2>
   <p>Note: Changes are saved on this device only and will reset when the page is refreshed.</p>
   <p>Total Pokémon: {{ pokemonList().length | number:'1.0-0' }}</p>
-  @for (type of pokemonTypes(); track type){
-  <h2 appHighlight = "lightblue">{{ type }} Pokemon: {{ countByType(type) | number: '1.0-0' }}</h2>
-}
+  <button type="button" (click)="toggleTypes()">
+    {{ showTypes() ? 'Hide Type Counts' : 'Show Type Counts' }}
+  </button>
+
+  @if (showTypes()) {
+    @for (type of pokemonTypes(); track type) {
+      <h2 appHighlight="lightblue">
+        {{ type }} Pokemon: {{ countByType(type) | number:'1.0-0' }}
+      </h2>
+    }
+  }
 
   <button (click)="addRandomPokemon()">Add Random Pokemon</button>
   @for(pokemon of pokemonList(); track pokemon.id){
