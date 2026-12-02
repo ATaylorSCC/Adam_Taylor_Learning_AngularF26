@@ -23,11 +23,15 @@
       </h2>
     }
   }
-
+<!--
   <button (click)="addRandomPokemon()">Add Random Pokemon</button>
+  -->
   @for(pokemon of pokemonList(); track pokemon.id){
-    <app-pokemon-list-item [pokemon]="pokemon"
-    (remove)="removePokemon($event)"/>
+    <app-pokemon-list-item
+      [pokemon]="pokemon"
+      [highlightColor]="getTypeColor(pokemon.type)"
+      (remove)="removePokemon($event)"
+    />
   } @empty {
     <p>No pokemon to show yet.</p>
   }

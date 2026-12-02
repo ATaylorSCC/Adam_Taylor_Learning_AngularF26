@@ -21,8 +21,13 @@ import { Confirm } from '../directive/confirm';
     UpperCasePipe,
     GenderLabelPipe,
     PokemonNamePipe,
-    Highlight,
     Confirm,
+  ],
+  hostDirectives: [
+    {
+      directive: Highlight,
+      inputs: ['appHighlight: highlightColor'],
+    },
   ],
 })
 export class PokemonListItem {
@@ -35,29 +40,6 @@ export class PokemonListItem {
   }
   removePokemon(): void {
     this.remove.emit(this.pokemon().id);
-  }
-
-  getTypeColor(): string {
-    switch (this.pokemon().type) {
-      case 'Fire':
-        return '#FFD6CC';
-      case 'Water':
-        return '#CCE5FF';
-      case 'Grass':
-        return '#D4EDDA';
-      case 'Electric':
-        return '#FFF3B0';
-      case 'Psychic':
-        return '#F8C8DC';
-      case 'Bug':
-        return '#E2EDB7';
-      case 'Fighting':
-        return '#E8B4A0';
-      case 'Normal':
-        return '#E5E5E5';
-      default:
-        return '#F4F1EA';
-    }
   }
 }
 

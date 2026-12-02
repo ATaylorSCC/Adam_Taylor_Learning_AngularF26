@@ -17,26 +17,42 @@ export class PokemonService {
   error = signal<string | null>(null);
   loading = signal(false);
 
-  private pokemons = signal<Pokemon[]>([
-    // { id: 1, name: 'Pikachu', gender: 'Male', type: 'Electric', generation: 'First' },
-    // { id: 2, name: 'Charizard', type: 'Fire', generation: 'First' },
-    // { id: 3, name: 'Squirtle', gender: 'Female', type: 'Water', generation: 'First' },
-    // { id: 4, name: 'Lucario', type: 'Fighting', generation: 'Fourth' },
-    // { id: 5, name: 'Gardevoir', gender: 'Female', type: 'Psychic', generation: 'Third' },
-    // { id: 6, name: 'Buizel', gender: 'Male', type: 'Water', generation: 'First' },
-  ]);
+  private apiPokemons = signal<Pokemon[]>([]);
+  private storageKey = 'pokemon-explorer.userPokemon';
+  private userPokemons = signal<Pokemon[]>(this.loadUserPokemon());
 
-  pokemonList = this.pokemons.asReadonly();
-  pokemonCount = computed(() => this.pokemons().length);
+  pokemonList = computed(() => [...this.apiPokemons(), ...this.userPokemons()]);
+
+  pokemonCount = computed(() => this.pokemonList().length);
+
+  constructor() {
+    effect(() => {
+      console.log('Pokemon Index: ', this.pokemonCount());
+    });
+
+    effect(() => {
+      try {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.userPokemons()));
+      } catch {
+        // Storage is full
+      }
+    });
+
+    this.load();
+  }
 
   addPokemon(pokemon: Pokemon): void {
-    this.pokemons.update((list) => [...list, pokemon]);
+    this.userPokemons.update((list) => [...list, pokemon]);
   }
   removePokemon(id: number): void {
-    this.pokemons.update((list) => list.filter((pokemon) => pokemon.id !== id));
+    this.apiPokemons.update((list) => list.filter((pokemon) => pokemon.id !== id));
+
+    this.userPokemons.update((list) => list.filter((pokemon) => pokemon.id !== id));
   }
   updatePokemon(pokemon: Pokemon): void {
-    this.pokemons.update((list) => list.map((p) => (p.id === pokemon.id ? pokemon : p)));
+    this.apiPokemons.update((list) => list.map((p) => (p.id === pokemon.id ? pokemon : p)));
+
+    this.userPokemons.update((list) => list.map((p) => (p.id === pokemon.id ? pokemon : p)));
   }
 
   fireTypePokemon = computed(() =>
@@ -59,14 +75,8 @@ export class PokemonService {
   psychicTypePokemon = computed(() => this.pokemonList().filter((p) => p.type === 'Psychic'));
   psychicTypeCount = computed(() => this.psychicTypePokemon().length);
 
-  constructor() {
-    effect(() => {
-      console.log('Pokemon Index: ', this.pokemonCount);
-    });
-    this.load();
-  }
-
   // for the sake of the bonus mark week 4
+  /*
   addRandomPokemon(): void {
     const randomPokemon = [
       { id: 7, name: 'Bulbasaur', gender: 'Male', type: 'Grass', generation: 'First' },
@@ -75,11 +85,12 @@ export class PokemonService {
       { id: 10, name: 'Abra', gender: 'Male', type: 'Psychic', generation: 'First' },
     ];
 
+
     const random = Math.floor(Math.random() * randomPokemon.length);
 
     this.addPokemon(randomPokemon[random]);
   }
-
+*/
   getPokemonFromApi() {
     return this.http
       .get<PokemonApi>(`${this.config.apiBaseUrl}/pokemon/pikachu`)
@@ -119,7 +130,7 @@ export class PokemonService {
       )
       .subscribe({
         next: (list) => {
-          this.pokemons.set(list);
+          this.apiPokemons.set(list);
           this.error.set(null);
           this.loading.set(false);
         },
@@ -128,5 +139,13 @@ export class PokemonService {
           this.loading.set(false);
         },
       });
+  }
+
+  private loadUserPokemon(): Pokemon[] {
+    try {
+      return JSON.parse(localStorage.getItem(this.storageKey) ?? '[]');
+    } catch {
+      return [];
+    }
   }
 }

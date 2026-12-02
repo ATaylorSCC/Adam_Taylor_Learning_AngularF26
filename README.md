@@ -127,3 +127,6 @@ ngOnDestroy() runs when i leave the details page. This is because it no longer c
 The application is using local storage to remember saved pokemon IDs and the users preferences for hiding and showing the type count
 After refreshing all of the user saved preferences remain.
 This is something that should never be used for personal information like passwords
+
+I also made it so that the user created pokemon are stored locally. 
+this way the pokemon from the API dont overwrite them

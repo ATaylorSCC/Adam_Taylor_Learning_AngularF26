@@ -1,4 +1,4 @@
-<div class="pokemon-card" (click)="toggle()" [appHighlight]="getTypeColor()">
+<div class="pokemon-card" (click)="toggle()">
   <h3>{{ pokemon().name.toString() | pokemonName:'Meet' | titlecase }}</h3>
 <span class="badge" [class]="pokemon().type.toLowerCase()">
   {{ pokemon().type | uppercase}}
