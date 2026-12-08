@@ -7,6 +7,9 @@ import { GenderLabelPipe } from '../pipes/gender-label-pipe';
 import { PokemonNamePipe } from '../pipes/pokemon-name-pipe';
 import { Highlight } from '../directive/highlight';
 import { Confirm } from '../directive/confirm';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 
 
@@ -22,6 +25,9 @@ import { Confirm } from '../directive/confirm';
     GenderLabelPipe,
     PokemonNamePipe,
     Confirm,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule
   ],
   hostDirectives: [
     {

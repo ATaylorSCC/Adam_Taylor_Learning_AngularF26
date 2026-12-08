@@ -5,12 +5,14 @@ import { PokemonService } from '../services/pokemon-service';
 import {RouterLink} from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { Highlight } from '../directive/highlight';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-pokemon-list',
   templateUrl: './pokemon-list.html',
   styleUrl: './pokemon-list.scss',
-  imports: [PokemonListItem, RouterLink, DecimalPipe, Highlight],
+  imports: [PokemonListItem, RouterLink, DecimalPipe, Highlight, MatProgressBarModule,MatButtonModule],
 })
 export class PokemonList implements OnInit {
   private pokemonService = inject(PokemonService);

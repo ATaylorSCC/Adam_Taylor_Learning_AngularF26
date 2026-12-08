@@ -5,10 +5,12 @@ import { inject } from '@angular/core';
 import { EditGuard } from './services/edit-guard';
 import { LoadingService } from './services/loading';
 import { ErrorService } from './services/error';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-root',
-  imports: [PokemonList, RouterOutlet, RouterLink],
+  imports: [PokemonList, RouterOutlet, RouterLink, MatButtonModule, MatToolbarModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

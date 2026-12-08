@@ -26,22 +26,34 @@
     </button>
   </div>
 }
+<mat-toolbar>
+  <span>Pokemon Explorer</span>
+  <span class="spacer"></span>
+  <nav>
+    <button matButton="outlined" routerLink="/pokemon">
+      Pokemon List
+    </button>
+    <button matButton="outlined" routerLink="/pokemon/add">
+      Add Pokemon
+    </button>
+    <button matButton="outlined" routerLink="/pokemon/saved">
+      Saved Pokemon
+    </button>
 
-<nav>
-  <button routerLink="/pokemon">Pokemon List</button>
-  <button routerLink="/pokemon/add">Add Pokemon</button>
-  <button routerLink="/pokemon/saved">Saved Pokemon</button>
+    <button matButton="outlined" (click)="editGuard.toggle()">
+      {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+    </button>
 
-  <button (click)="editGuard.toggle()">
-    {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
-  </button>
+    @if (loadingService.isLoading()) {
+      <span>Loading...</span>
+    }
+  </nav>
+</mat-toolbar>
 
-  @if (loadingService.isLoading()) {
-    <span>Loading...</span>
-  }
-</nav>
 
-<router-outlet />
+<main class="page-content">
+  <router-outlet />
+</main>
 
 
 

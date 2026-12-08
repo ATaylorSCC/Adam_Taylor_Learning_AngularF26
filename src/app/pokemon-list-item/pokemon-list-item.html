@@ -1,24 +1,46 @@
-<div class="pokemon-card" (click)="toggle()">
-  <h3>{{ pokemon().name.toString() | pokemonName:'Meet' | titlecase }}</h3>
-<span class="badge" [class]="pokemon().type.toLowerCase()">
-  {{ pokemon().type | uppercase}}
-</span>
+<mat-card appearance="outlined" class="pokemon-card" (click)="toggle()">
 
-  <p>Gender: {{ pokemon().gender | genderLabel | uppercase }}</p>
+  <mat-card-header>
+    <mat-card-title>
+      {{ pokemon().name | pokemonName:'Meet' | titlecase }}
+    </mat-card-title>
+  </mat-card-header>
 
+  <mat-card-content>
+    <span class="badge" [class]="pokemon().type.toLowerCase()">
+      {{ pokemon().type | uppercase }}
+    </span>
 
-  @if (expanded){
-    <p>Generation: {{pokemon().generation}}</p>
-    <button type="button" class="remove-button" appConfirm="Are you sure?" (confirmed)="removePokemon()">
-      Delete the pokemon
-    </button>
-    <a [routerLink]="['/pokemon', pokemon().id]"(click)="$event.stopPropagation()">
-      View Details
-    </a>
-    <a [routerLink]="['/pokemon/edit', pokemon().id]" (click)="$event.stopPropagation()">
-      Edit Pokemon
-    </a>
+    <p>Gender: {{ pokemon().gender | genderLabel | uppercase }}</p>
+
+    @if (expanded) {
+      <p>Generation: {{ pokemon().generation }}</p>
+    }
+  </mat-card-content>
+
+  @if (expanded) {
+    <mat-card-actions>
+      <button matIconButton
+              type="button"
+              aria-label="Delete Pokemon"
+              appConfirm="Are you sure?"
+              (confirmed)="removePokemon()"
+              (click)="$event.stopPropagation()">
+        <mat-icon>delete</mat-icon>
+      </button>
+
+      <a matButton
+         [routerLink]="['/pokemon', pokemon().id]"
+         (click)="$event.stopPropagation()">
+        View Details
+      </a>
+
+      <a matButton
+         [routerLink]="['/pokemon/edit', pokemon().id]"
+         (click)="$event.stopPropagation()">
+        Edit Pokemon
+      </a>
+    </mat-card-actions>
   }
 
-
-</div>
+</mat-card>

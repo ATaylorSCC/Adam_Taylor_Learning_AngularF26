@@ -1,6 +1,6 @@
 
 @if (loading()) {
-  <p>Loading Pokemon...</p>
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
 }
 
 @if (error()) {
@@ -12,7 +12,7 @@
   <h2>Pokemon</h2>
   <p>Note: Changes are saved on this device only and will reset when the page is refreshed.</p>
   <p>Total Pokémon: {{ pokemonList().length | number:'1.0-0' }}</p>
-  <button type="button" (click)="toggleTypes()">
+  <button matButton="outlined" (click)="toggleTypes()">
     {{ showTypes() ? 'Hide Type Counts' : 'Show Type Counts' }}
   </button>
 
