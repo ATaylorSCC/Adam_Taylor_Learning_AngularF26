@@ -130,3 +130,14 @@ This is something that should never be used for personal information like passwo
 
 I also made it so that the user created pokemon are stored locally. 
 this way the pokemon from the API dont overwrite them
+
+
+## Material Components
+
+| Component | Where it is used |
+| --- | --- |
+| Button | Pokemon form, navigation bar and Pokemon list items |
+| Toolbar | Main application navigation |
+| Card | Pokemon list items |
+| Icon | Delete button on Pokemon list items |
+| Progress Bar | Loading indicator on the Pokemon list page |
