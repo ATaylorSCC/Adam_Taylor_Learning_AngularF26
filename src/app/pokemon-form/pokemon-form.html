@@ -9,51 +9,64 @@
 
 <form [formGroup]="pokemonForm" (ngSubmit)="onSubmit()">
 
-  <label>Pokemon Name:</label>
-  <input #firstField type="text" formControlName="name" placeholder="Enter Pokemon name">
+  <mat-form-field appearance="outline">
+    <mat-label>Pokemon Name</mat-label>
+    <input matInput #firstField type="text"
+           formControlName="name"
+           placeholder="Enter Pokemon name">
 
-  @if (pokemonForm.controls.name.touched) {
+    <mat-hint>Must be at least 2 characters</mat-hint>
+
     @if (pokemonForm.controls.name.hasError('required')) {
-      <p class="error">Pokemon name is required.</p>
+      <mat-error>Pokemon name is required</mat-error>
+    } @else if (pokemonForm.controls.name.hasError('minlength')) {
+      <mat-error>Must be at least 2 characters</mat-error>
+    }@else if (pokemonForm.controls.name.hasError('whitespace')) {
+      <mat-error>Name cannot contain only whitespace</mat-error>
     }
+  </mat-form-field>
 
-    @if (pokemonForm.controls.name.hasError('minlength')) {
-      <p class="error">Name must be at least 3 characters.</p>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Type</mat-label>
+    <mat-select formControlName="type">
+      @for (type of types; track type) {
+        <mat-option [value]="type">{{ type }}</mat-option>
+      }
+    </mat-select>
+
+    @if (pokemonForm.controls.type.hasError('required')) {
+      <mat-error>Pokemon type is required</mat-error>
     }
-  }
-  @if (pokemonForm.get('name')?.touched &&
-  pokemonForm.get('name')?.hasError('whitespace')) {
-    <p class="error">Pokemon name cannot be only whitespace.</p>
-  }
-
-
-  <label>Type:</label>
-  <input type="text" formControlName="type" placeholder="Enter Pokemon type">
+  </mat-form-field>
 
   @if (pokemonForm.controls.type.touched &&
   pokemonForm.controls.type.hasError('required')) {
     <p class="error">Pokemon type is required.</p>
   }
 
-  <label>Gender:</label>
-  <input type="text" formControlName="gender" placeholder="Enter Pokemon gender">
+  <mat-form-field appearance="outline">
+    <mat-label>Gender</mat-label>
+    <mat-select formControlName="gender">
+      @for (gender of genders; track gender) {
+        <mat-option [value]="gender">{{ gender }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
 
-  <label>Generation:</label>
-  <input type="text" formControlName="generation" placeholder="Enter Pokemon generation">
+  <mat-form-field appearance="outline">
+    <mat-label>Generation</mat-label>
+    <input matInput type="text"
+           formControlName="generation"
+           placeholder="Enter generation">
+  </mat-form-field>
 
-
-  @if (pokemonForm.hasError('invalidGeneration') &&
-  (pokemonForm.get('type')?.touched ||
-    pokemonForm.get('generation')?.touched)) {
-
-    <p class="error">
-      Fairy type Pokemon cannot be from Generation 1.
-    </p>
-
+  @if (pokemonForm.hasError('invalidGeneration')) {
+    <mat-error>Fairy Pokemon cannot be Generation 1</mat-error>
   }
 
 
-  <button type="submit" [disabled]="pokemonForm.invalid">
+  <button matButton="filled" type="submit" [disabled]="pokemonForm.invalid">
     {{ id() ? 'Save Changes' : 'Add Pokemon' }}
   </button>
 

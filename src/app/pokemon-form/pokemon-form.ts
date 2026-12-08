@@ -3,10 +3,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PokemonService } from '../services/pokemon-service';
 import { pokemonNameValidator } from '../validators/pokemon-name.validator';
 import { pokemonGenerationValidator } from '../validators/pokemon-generation.validator';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-pokemon-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   templateUrl: './pokemon-form.html',
   styleUrl: './pokemon-form.scss',
 })
@@ -17,6 +21,29 @@ export class PokemonForm {
   private pokemonService = inject(PokemonService);
   firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
 
+  types = [
+    'Normal',
+    'Fire',
+    'Water',
+    'Electric',
+    'Grass',
+    'Ice',
+    'Fighting',
+    'Poison',
+    'Ground',
+    'Flying',
+    'Psychic',
+    'Bug',
+    'Rock',
+    'Ghost',
+    'Dragon',
+    'Dark',
+    'Steel',
+    'Fairy',
+  ];
+
+  genders = ['Male', 'Female', 'Unknown'];
+
   pokemonForm = this.fb.group(
     {
       name: ['', [Validators.required, Validators.minLength(2), pokemonNameValidator]],
@@ -24,6 +51,7 @@ export class PokemonForm {
       gender: [''],
       generation: [''],
     },
+
     {
       validators: pokemonGenerationValidator,
     },
