@@ -8,6 +8,7 @@ import { Highlight } from '../directive/highlight';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-pokemon-list',
@@ -24,6 +25,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
   ],
 })
 export class PokemonList implements OnInit {
+  private snackBar = inject(MatSnackBar);
   private pokemonService = inject(PokemonService);
   loading = this.pokemonService.loading;
   error = this.pokemonService.error;
@@ -74,6 +76,7 @@ export class PokemonList implements OnInit {
 
   removePokemon(id: number): void {
     this.pokemonService.removePokemon(id);
+    this.snackBar.open('Pokemon deleted', 'OK', { duration: 2000 });
   }
 
   /*

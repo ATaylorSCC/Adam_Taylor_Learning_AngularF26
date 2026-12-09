@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { PokemonList } from '../pokemon-list/pokemon-list';
 import { Pokemon } from '../shared/models/pokemon';
 import {RouterLink} from '@angular/router';
@@ -27,7 +27,7 @@ import { MatIconModule } from '@angular/material/icon';
     Confirm,
     MatCardModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
   ],
   hostDirectives: [
     {

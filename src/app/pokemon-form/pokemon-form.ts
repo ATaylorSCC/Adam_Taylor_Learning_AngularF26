@@ -7,16 +7,24 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-pokemon-form',
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule
+  ],
   templateUrl: './pokemon-form.html',
   styleUrl: './pokemon-form.scss',
 })
 export class PokemonForm {
   id = input<string>();
 
+  private snackBar = inject(MatSnackBar);
   private fb = inject(FormBuilder);
   private pokemonService = inject(PokemonService);
   firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
@@ -96,9 +104,12 @@ export class PokemonForm {
 
     if (this.id()) {
       this.pokemonService.updatePokemon(pokemon);
+      this.snackBar.open('Pokemon updated', 'OK', { duration: 2000 });
     } else {
       this.pokemonService.addPokemon(pokemon);
+      this.snackBar.open('Pokemon added', 'OK', { duration: 2000 });
     }
+
 
     this.pokemonForm.reset();
   }
