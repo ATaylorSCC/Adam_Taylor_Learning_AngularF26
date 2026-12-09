@@ -141,3 +141,12 @@ this way the pokemon from the API dont overwrite them
 | Card | Pokemon list items |
 | Icon | Delete button on Pokemon list items |
 | Progress Bar | Loading indicator on the Pokemon list page |
+| Paginator | Server-side pagination on the Pokemon list page |
+
+
+### Pagination
+
+My application uses server-side pagination through the PokeAPI.
+The paginator supports page sizes of 10, 20 and 50.
+
+This way the pages are populated with more pokemon from the API if you keep going to a new page

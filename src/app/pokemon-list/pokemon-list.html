@@ -36,3 +36,13 @@
     <p>No pokemon to show yet.</p>
   }
 </div>
+
+<mat-paginator
+  [length]="total()"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[10, 20, 50]"
+  [showFirstLastButtons]="true"
+  (page)="onPage($event)"
+  aria-label="Select page of Pokemon">
+</mat-paginator>

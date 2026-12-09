@@ -16,6 +16,7 @@ export class PokemonService {
   private http = inject(HttpClient);
   error = signal<string | null>(null);
   loading = signal(false);
+  total = signal(0);
 
   private apiPokemons = signal<Pokemon[]>([]);
   private storageKey = 'pokemon-explorer.userPokemon';
@@ -109,17 +110,24 @@ export class PokemonService {
     };
   }
 
-  load(): void {
+  load(pageIndex: number = 0, pageSize: number = 20): void {
     this.loading.set(true);
     this.error.set(null);
+
     this.http
       .get<{
+        count: number;
         results: { name: string; url: string }[];
       }>(`${this.config.apiBaseUrl}/pokemon`, {
-        params: { limit: 20 },
+        params: {
+          limit: pageSize,
+          offset: pageIndex * pageSize,
+        },
       })
       .pipe(
         switchMap((response) => {
+          this.total.set(response.count);
+
           const requests = response.results.map((pokemon) =>
             this.http.get<PokemonApi>(pokemon.url),
           );

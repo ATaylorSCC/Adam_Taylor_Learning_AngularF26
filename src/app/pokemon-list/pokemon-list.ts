@@ -7,17 +7,31 @@ import { DecimalPipe } from '@angular/common';
 import { Highlight } from '../directive/highlight';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatButtonModule } from '@angular/material/button';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-pokemon-list',
   templateUrl: './pokemon-list.html',
   styleUrl: './pokemon-list.scss',
-  imports: [PokemonListItem, RouterLink, DecimalPipe, Highlight, MatProgressBarModule,MatButtonModule],
+  imports: [
+    PokemonListItem,
+    RouterLink,
+    DecimalPipe,
+    Highlight,
+    MatProgressBarModule,
+    MatButtonModule,
+    MatPaginatorModule,
+  ],
 })
 export class PokemonList implements OnInit {
   private pokemonService = inject(PokemonService);
   loading = this.pokemonService.loading;
   error = this.pokemonService.error;
+
+  //pagination
+  pageIndex = signal(0);
+  pageSize = signal(20);
+  total = this.pokemonService.total;
 
   //for saving
   private storageKey = 'pokemon-explorer.showTypes';
@@ -98,5 +112,17 @@ export class PokemonList implements OnInit {
       default:
         return '#F4F1EA';
     }
+  }
+
+  onPage(event: PageEvent): void {
+    if (event.pageSize !== this.pageSize()) {
+      this.pageIndex.set(0);
+    } else {
+      this.pageIndex.set(event.pageIndex);
+    }
+
+    this.pageSize.set(event.pageSize);
+
+    this.pokemonService.load(this.pageIndex(), this.pageSize());
   }
 }
