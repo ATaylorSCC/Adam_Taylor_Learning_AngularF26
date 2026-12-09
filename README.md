@@ -150,3 +150,6 @@ My application uses server-side pagination through the PokeAPI.
 The paginator supports page sizes of 10, 20 and 50.
 
 This way the pages are populated with more pokemon from the API if you keep going to a new page
+## Mobile
+![img.png](img.png)
+![img_1.png](img_1.png)

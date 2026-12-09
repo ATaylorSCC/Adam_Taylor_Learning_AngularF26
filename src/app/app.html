@@ -26,34 +26,65 @@
     </button>
   </div>
 }
-<mat-toolbar>
-  <span>Pokemon Explorer</span>
-  <span class="spacer"></span>
-  <nav>
-    <button matButton="outlined" routerLink="/pokemon">
-      Pokemon List
-    </button>
-    <button matButton="outlined" routerLink="/pokemon/add">
-      Add Pokemon
-    </button>
-    <button matButton="outlined" routerLink="/pokemon/saved">
-      Saved Pokemon
-    </button>
+<mat-sidenav-container>
 
-    <button matButton="outlined" (click)="editGuard.toggle()">
-      {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
-    </button>
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list (click)="drawer.close()">
 
-    @if (loadingService.isLoading()) {
-      <span>Loading...</span>
-    }
-  </nav>
-</mat-toolbar>
+      <a mat-list-item routerLink="/pokemon">
+        Pokemon List
+      </a>
 
+      <a mat-list-item routerLink="/pokemon/add">
+        Add Pokemon
+      </a>
 
-<main class="page-content">
-  <router-outlet />
-</main>
+      <a mat-list-item routerLink="/pokemon/saved">
+        Saved Pokemon
+      </a>
 
+      <button mat-list-item (click)="editGuard.toggle()">
+        {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+        <button matIconButton aria-label="Open menu" (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span>Pokemon Explorer</span>
+      <span class="spacer"></span>
+
+      @if (!isHandset()) {
+        <nav>
+          <button matButton="outlined" routerLink="/pokemon">
+            Pokemon List
+          </button>
+          <button matButton="outlined" routerLink="/pokemon/add">
+            Add Pokemon
+          </button>
+          <button matButton="outlined" routerLink="/pokemon/saved">
+            Saved Pokemon
+          </button>
+          <button matButton="outlined" (click)="editGuard.toggle()">
+            {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+          </button>
+        </nav>
+      }
+
+      @if (loadingService.isLoading()) {
+        <span>Loading...</span>
+      }
+    </mat-toolbar>
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
 
 
