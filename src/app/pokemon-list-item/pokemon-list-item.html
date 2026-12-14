@@ -29,6 +29,11 @@
         <mat-icon>delete</mat-icon>
       </button>
 
+      <!-- ROUTING - STEP 5: Dynamic route parameters
+      REMEMBER TO IMPORT ROUTERLINK IN THE TS FILE AND COMPONENTS ARRAY
+      Use [routerLink] when passing a dynamic value.
+      Matches pokemon/:id in app.routes.ts.
+      Example URL: /pokemon/25 -->
       <a matButton
          [routerLink]="['/pokemon', pokemon().id]"
          (click)="$event.stopPropagation()">

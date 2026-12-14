@@ -13,6 +13,8 @@ export class SavedPokemon {
   private pokemonService = inject(PokemonService);
   private savedService = inject(Saved);
 
+  // FILTERING: Only display Pokemon whose IDs are saved.
+  // computed() automatically updates when either signal changes.
   savedPokemon = computed(() =>
     this.pokemonService.pokemonList().filter((pokemon) => this.savedService.isSaved(pokemon.id)),
   );

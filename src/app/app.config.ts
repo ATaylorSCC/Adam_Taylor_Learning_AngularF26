@@ -12,7 +12,14 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // ROUTING - STEP 3
+    // Register routes from app.routes.ts.
+    // withComponentInputBinding() allows :id route parameters
+    // receive using input() in destination components.
+    // NEXT: app.html (router-outlet and navigation).
     provideRouter(routes, withComponentInputBinding()),
+    // HTTP / INTERCEPTORS
+    // HttpClient to make API requests.
     provideHttpClient(withInterceptors([loadingInterceptor, errorInterceptor])),
     {
       provide: APP_CONFIG,

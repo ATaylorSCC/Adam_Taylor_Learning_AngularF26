@@ -26,20 +26,25 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class PokemonList implements OnInit {
   private snackBar = inject(MatSnackBar);
+
+  // API - STEP 7: Inject the service into the component.
+  // Reference service signals directly to keep the UI reactive.
   private pokemonService = inject(PokemonService);
   loading = this.pokemonService.loading;
   error = this.pokemonService.error;
 
-  //pagination
+  // PAGINATION - STEP 5: Create pagination signals.
+  // total comes from the API response in pokemon-service.ts.
   pageIndex = signal(0);
   pageSize = signal(20);
   total = this.pokemonService.total;
 
-  //for saving
+  // LOCAL STORAGE - STEPS 1 & 2: Save a user preference.
   private storageKey = 'pokemon-explorer.showTypes';
   showTypes = signal<boolean>(this.loadPreference());
 
   constructor() {
+    // LOCAL STORAGE - STEP 3: Automatically save changes.
     effect(() => {
       try {
         localStorage.setItem(this.storageKey, JSON.stringify(this.showTypes()));
@@ -48,12 +53,14 @@ export class PokemonList implements OnInit {
       }
     });
   }
+  // API: Example of subscribing to a service method.
   ngOnInit(): void {
     this.pokemonService.getPokemonFromApi().subscribe((data) => {
       console.log(data);
     });
   }
-
+  // COMPUTED: Generate a list of unique categories.
+  // Set removes duplicate values.
   pokemonTypes = computed(() => [...new Set(this.pokemonList().map((pokemon) => pokemon.type))]);
 
   countByType(type: string): number {
@@ -63,6 +70,7 @@ export class PokemonList implements OnInit {
   protected apiBaseUrl = this.pokemonService.apiBaseUrl;
   protected defaultCategory = this.pokemonService.defaultCategory;
 
+  // API - STEP 7: Expose the service data to the HTML.
   protected pokemonList = this.pokemonService.pokemonList;
   protected fireTypeCount = this.pokemonService.fireTypeCount;
   protected waterTypeCount = this.pokemonService.waterTypeCount;
@@ -73,17 +81,15 @@ export class PokemonList implements OnInit {
   protected onPokemonOpened(pokemon: Pokemon): void {
     console.log('Pokemon has been opened:', pokemon);
   }
-
+  // CRUD: Component calls the service to modify data.
+  // MATERIAL: Display a snackbar after the operation.
   removePokemon(id: number): void {
     this.pokemonService.removePokemon(id);
     this.snackBar.open('Pokemon deleted', 'OK', { duration: 2000 });
   }
 
-  /*
-  addRandomPokemon(): void {
-    this.pokemonService.addRandomPokemon();
-  }
-  */
+  // LOCAL STORAGE - STEP 2: Load the saved preference.
+  // Defaults to true if no preference exists.
   private loadPreference(): boolean {
     try {
       return JSON.parse(localStorage.getItem(this.storageKey) ?? 'true');
@@ -91,6 +97,8 @@ export class PokemonList implements OnInit {
       return true;
     }
   }
+  // LOCAL STORAGE - STEP 4: Update the signal.
+  // The effect in the constructor automatically saves it.
   toggleTypes(): void {
     this.showTypes.update((value) => !value);
   }
@@ -116,6 +124,8 @@ export class PokemonList implements OnInit {
         return '#F4F1EA';
     }
   }
+  // PAGINATION - STEP 5: Handle the paginator's page event.
+  // Update pagination signals and reload the API results.
 
   onPage(event: PageEvent): void {
     if (event.pageSize !== this.pageSize()) {

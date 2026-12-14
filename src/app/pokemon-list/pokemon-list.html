@@ -2,7 +2,7 @@
 @if (loading()) {
   <mat-progress-bar mode="indeterminate"></mat-progress-bar>
 }
-
+<!-- ERROR: Display the error message from the service. -->
 @if (error()) {
   <p style="color: red">{{ error() }}</p>
 }
@@ -12,6 +12,8 @@
   <h2>Pokemon</h2>
   <p>Note: Changes are saved on this device only and will reset when the page is refreshed.</p>
   <p>Total Pokémon: {{ pokemonList().length | number:'1.0-0' }}</p>
+  <!-- LOCAL STORAGE: Toggle a preference.
+     The effect in pokemon-list.ts automatically saves it. -->
   <button matButton="outlined" (click)="toggleTypes()">
     {{ showTypes() ? 'Hide Type Counts' : 'Show Type Counts' }}
   </button>
@@ -23,9 +25,15 @@
       </h2>
     }
   }
-<!--
-  <button (click)="addRandomPokemon()">Add Random Pokemon</button>
-  -->
+  <!-- API - STEP 7: Display the data from the service.
+        track uses a unique identifier for each item.
+        @empty displays a message when no results exist.
+
+        COMPONENT COMMUNICATION:
+        [pokemon] passes data from parent to child.
+        (remove) receives an event from the child.
+        $event contains the emitted value.
+        See pokemon-list-item.ts for input() and output(). -->
   @for(pokemon of pokemonList(); track pokemon.id){
     <app-pokemon-list-item
       [pokemon]="pokemon"
@@ -36,6 +44,14 @@
     <p>No pokemon to show yet.</p>
   }
 </div>
+
+
+<!-- PAGINATION - STEP 6: Display the Material paginator.
+     Requires MatPaginatorModule in pokemon-list.ts.
+     length = total available API results.
+     pageIndex = current page (starts at 0).
+     pageSize = number of items per page.
+     (page) calls onPage() to request new API data. -->
 
 <mat-paginator
   [length]="total()"

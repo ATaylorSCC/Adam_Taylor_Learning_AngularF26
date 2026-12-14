@@ -1,4 +1,4 @@
-
+<!-- ADD-EDIT: Change the heading based on whether an ID exists. -->
 <h2>
   @if (id()) {
     <h2>Edit Pokemon</h2>
@@ -7,8 +7,14 @@
   }
 </h2>
 
+<!-- FORM - STEP 4: Bind the form group from the TypeScript.
+     FORM - STEP 6: Call onSubmit() when submitted.
+     Requires ReactiveFormsModule. -->
 <form [formGroup]="pokemonForm" (ngSubmit)="onSubmit()">
 
+  <!-- MATERIAL: Requires MatFormFieldModule and MatInputModule.
+       formControlName must match the control in the form group.
+       #firstField is used by viewChild() for autofocus. -->
   <mat-form-field appearance="outline">
     <mat-label>Pokemon Name</mat-label>
     <input matInput #firstField type="text"
@@ -16,7 +22,9 @@
            placeholder="Enter Pokemon name">
 
     <mat-hint>Must be at least 2 characters</mat-hint>
-
+    <!-- FORM - STEP 5: Display specific validation errors.
+         hasError() checks the validator's error key.
+         Custom error keys come from the custom validator. -->
     @if (pokemonForm.controls.name.hasError('required')) {
       <mat-error>Pokemon name is required</mat-error>
     } @else if (pokemonForm.controls.name.hasError('minlength')) {
@@ -27,6 +35,9 @@
   </mat-form-field>
 
 
+  <!-- MATERIAL DROPDOWN: Requires MatSelectModule.
+       Use @for to generate options from an array.
+       -->
   <mat-form-field appearance="outline">
     <mat-label>Type</mat-label>
     <mat-select formControlName="type">
@@ -39,7 +50,8 @@
       <mat-error>Pokemon type is required</mat-error>
     }
   </mat-form-field>
-
+  <!-- TOUCHED: Only display the error after the user
+       has interacted with and left the field. -->
   @if (pokemonForm.controls.type.touched &&
   pokemonForm.controls.type.hasError('required')) {
     <p class="error">Pokemon type is required.</p>
@@ -61,11 +73,17 @@
            placeholder="Enter generation">
   </mat-form-field>
 
+  <!-- FORM - STEP 5: Cross-field validation.
+       Check hasError() on the entire form group, not a control.
+       Use ErrorStateMatcher if the group error needs
+       to appear inside a specific Material form field. -->
   @if (pokemonForm.hasError('invalidGeneration')) {
     <mat-error>Fairy Pokemon cannot be Generation 1</mat-error>
   }
 
-
+  <!-- FORM - STEP 6: Disable submission when invalid.
+       Change button text depending on add/edit mode.
+       type="submit" triggers ngSubmit on the form. -->
   <button matButton="filled" type="submit" [disabled]="pokemonForm.invalid">
     {{ id() ? 'Save Changes' : 'Add Pokemon' }}
   </button>
